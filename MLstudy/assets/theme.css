@@ -292,3 +292,16 @@ footer {
   h2 { font-size: 20pt; }
   .page-toc, .definition-dialog { box-shadow: none; }
 }
+
+/* Keep long technical explanations comfortable to read. */
+.reading > p,
+.reading > .worked-example > p,
+.reading > .example > p,
+.reading > .callout > p {
+  max-width: 72ch;
+  line-height: 1.85;
+}
+
+.reading > p {
+  margin-block: 1.1rem;
+}
