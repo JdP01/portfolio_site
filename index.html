@@ -3,20 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Juan Pleitez | Portfolio</title>
-  <meta name="description" content="Portfolio of Juan Pleitez, blending business analytics, software engineering, and creative technology." />
+  <title>About | Juan Pleitez</title>
+  <meta name="description" content="Meet Juan Pleitez, a builder working across software engineering, business analytics, and creative technology." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="resources/css/stylesheet.css" />
-  <script async src="https://unpkg.com/es-module-shims@1.10.0/dist/es-module-shims.js"></script>
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.167.1/build/three.module.js"
-      }
-    }
-  </script>
 </head>
 <body class="home-page">
   <header class="site-header">
@@ -25,7 +17,7 @@
         <span class="brand-text">Juan Pleitez</span>
       </a>
       <ul class="nav-links">
-        <li><a class="active" href="index.html">Home</a></li>
+        <li><a class="active" href="index.html">About</a></li>
         <li><a href="views/projects.html">Projects</a></li>
         <li><a href="views/hobbies.html">Hobbies</a></li>
         <li><a href="views/resume.html">Resume</a></li>
@@ -35,49 +27,41 @@
 
   <main>
     <div class="site-shell">
-      <section class="section demo-section" aria-label="Graph demonstration">
-        <div class="graph-demo-shell" data-graph-demo>
-          <aside class="graph-demo-sidebar">
-            <p class="eyebrow">Interactive study</p>
-            <h1>Find the shortest path.</h1>
-            <p class="graph-demo-copy">Behind Google maps, warehouse logistics, flight routing, and much more, lies one of the most essential and revolutionary algorithms ever invented.<br><br>Edsger Dijkstra first proposed this algorithm in 1956. Built on foundational concepts in graph theory, it uses a greedy approach to find the fastest path possible to a node with high efficiency.</p>
-            <p class="graph-demo-note">50 nodes · live 3D graph · weighted paths</p>
-          </aside>
-          <div class="graph-demo-scene-panel">
-            <section class="graph-demo-controls" aria-label="Graph controls">
-              <div class="graph-demo-state" aria-live="polite">
-                <output id="path-start-node">Not selected</output>
-                <output id="path-end-node">Not selected</output>
-              </div>
-              <div class="graph-demo-path-control" aria-label="Fastest path controls">
-                <label class="graph-demo-toggle" for="trace-enabled">
-                  <span class="graph-demo-toggle-header">
-                    <span class="graph-demo-label">Show Dijkstra Playback</span>
-                    <span class="graph-demo-toggle-switch-wrap">
-                      <input id="trace-enabled" type="checkbox" />
-                      <span class="graph-demo-toggle-switch" aria-hidden="true"></span>
-                    </span>
-                  </span>
-                  <span class="graph-demo-toggle-note" hidden>Playback is best kept under 30 nodes on slower machines.</span>
-                </label>
-                <button id="run-path" type="button" class="graph-demo-run-button" disabled>Run</button>
-                <div id="graph-demo-playback-control" class="graph-demo-playback-control" aria-label="Dijkstra playback controls">
-                  <div class="graph-demo-playback-buttons">
-                    <button id="trace-play-pause" type="button" class="graph-demo-trace-button graph-demo-trace-button-primary" disabled>Play</button>
-                  </div>
-                </div>
-              </div>
-            </section>
-            <div id="scene-root" class="graph-demo-scene" aria-label="3D graph visualization"></div>
-            <p class="graph-demo-instruction">Experiment with my graph by clicking any two nodes!</p>
-          </div>
+      <section class="about-hero" aria-labelledby="about-title">
+        <div class="about-copy">
+          <p class="eyebrow">About Me</p>
+          <h1 id="about-title">Curious by nature.<br /><span>Builder by practice.</span></h1>
+          <p class="about-intro">I’m Juan, a builder working across software engineering, business analytics, and creative technology. I enjoy taking ideas from an early sketch to something people can use—whether that’s a practical AI product, an interactive algorithm visualization, or a game.</p>
+          <a class="about-project-link" href="views/projects.html">Explore my projects <span aria-hidden="true">↗</span></a>
+        </div>
+        <img class="about-headshot" src="resources/headshot_ai_1.png" alt="Portrait of Juan Pleitez" />
+      </section>
+
+      <section class="about-interests" aria-labelledby="interests-title">
+        <div>
+          <p class="eyebrow">What I’m drawn to</p>
+          <h2 id="interests-title" class="section-title">Ideas worth building.</h2>
+        </div>
+        <div class="about-interest-list">
+          <article class="about-interest">
+            <h3>Useful software</h3>
+            <p>Thoughtful tools that make complex tasks feel simpler.</p>
+          </article>
+          <article class="about-interest">
+            <h3>Interactive systems</h3>
+            <p>Making algorithms and technical ideas tangible and fun to explore.</p>
+          </article>
+          <article class="about-interest">
+            <h3>Creative technology</h3>
+            <p>Bringing code, product thinking, and play together in new ways.</p>
+          </article>
         </div>
       </section>
 
       <section class="contact-panel" aria-label="Contact information">
         <div>
-          <h2 class="section-title">Let us connect</h2>
-          <p class="section-subtitle">I am always open to discussing product ideas, internships, and ambitious builds.</p>
+          <h2 class="section-title">Let’s connect</h2>
+          <p class="section-subtitle">I’m always open to discussing product ideas, internships, and ambitious builds.</p>
         </div>
         <ul class="contact-list">
           <li>Email: <a href="mailto:juandpleitez@gmail.com">juandpleitez@gmail.com</a></li>
@@ -91,8 +75,5 @@
   <footer class="site-footer">
     <div class="site-shell">Juan Pleitez Portfolio </div>
   </footer>
-  <script src="graph_viz/dijkstras/viewer.js"></script>
-  <script src="graph_viz/dijkstras/translate.js"></script>
-  <script type="module" src="resources/js/home-graph-demo.js?v=50nodes2"></script>
 </body>
 </html>

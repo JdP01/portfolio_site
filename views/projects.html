@@ -9,6 +9,14 @@
     content="Selected projects by Juan Pleitez in game development, AI systems, and low-level computing." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <script async src="https://unpkg.com/es-module-shims@1.10.0/dist/es-module-shims.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.167.1/build/three.module.js"
+      }
+    }
+  </script>
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
@@ -22,7 +30,7 @@
         <span class="brand-text">Juan Pleitez</span>
       </a>
       <ul class="nav-links">
-        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html">About</a></li>
         <li><a class="active" href="projects.html">Projects</a></li>
         <li><a href="hobbies.html">Hobbies</a></li>
         <li><a href="resume.html">Resume</a></li>
@@ -33,23 +41,15 @@
   <div class="project-subheader">
     <div class="site-shell">
       <div class="project-subnav" role="navigation" aria-label="Projects">
-        <button class="project-subtab active" type="button" data-project-tab="rot-royale" aria-selected="true">
-          Rot Royale
-        </button>
-        <button class="project-subtab" type="button" data-project-tab="promptr" aria-selected="false">
-          Promptr
-        </button>
+        <a class="project-subtab" href="#promptr">Promptr</a>
+        <a class="project-subtab" href="#dijkstras">Dijkstra’s algorithm</a>
+        <a class="project-subtab" href="#rot-royale">Rot Royale</a>
       </div>
     </div>
   </div>
 
   <main class="projects-main">
-      <section id="rot-royale-site" class="section external-project-panel" aria-label="Rot Royale website">
-        <iframe class="external-project-frame" src="https://www.rotroyale.com" title="Rot Royale website" loading="eager"
-          allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      </section>
-
-      <section id="project-page-promptr" class="project-subpage" hidden aria-label="Promptr details">
+      <section id="promptr" class="project-subpage" aria-label="Promptr project">
         <div class="site-shell project-subpage-shell">
           <div class="project-subpage-hero">
             <div class="promptr-copy-stack">
@@ -87,6 +87,58 @@
         </div>
       </section>
 
+      <section id="dijkstras" class="section project-algorithm" aria-label="Dijkstra’s algorithm">
+        <div class="site-shell">
+          <div class="graph-demo-shell" data-graph-demo>
+            <aside class="graph-demo-sidebar">
+              <p class="eyebrow">Interactive algorithm</p>
+              <h1>Dijkstra’s algorithm</h1>
+              <p class="graph-demo-copy">Behind Google Maps, warehouse logistics, and flight routing lies one of the most essential algorithms ever invented. First proposed by Edsger Dijkstra in 1956, it uses a greedy approach to find the shortest path through a weighted graph.</p>
+              <p class="graph-demo-note">50 nodes · live 3D graph · weighted paths</p>
+            </aside>
+            <div class="graph-demo-scene-panel">
+              <section class="graph-demo-controls" aria-label="Graph controls">
+                <div class="graph-demo-state" aria-live="polite">
+                  <output id="path-start-node">Not selected</output>
+                  <output id="path-end-node">Not selected</output>
+                </div>
+                <div class="graph-demo-path-control" aria-label="Fastest path controls">
+                  <label class="graph-demo-toggle" for="trace-enabled">
+                    <span class="graph-demo-toggle-header">
+                      <span class="graph-demo-label">Show Dijkstra Playback</span>
+                      <span class="graph-demo-toggle-switch-wrap">
+                        <input id="trace-enabled" type="checkbox" />
+                        <span class="graph-demo-toggle-switch" aria-hidden="true"></span>
+                      </span>
+                    </span>
+                    <span class="graph-demo-toggle-note" hidden>Playback is best kept under 30 nodes on slower machines.</span>
+                  </label>
+                  <button id="run-path" type="button" class="graph-demo-run-button" disabled>Run</button>
+                  <div id="graph-demo-playback-control" class="graph-demo-playback-control" aria-label="Dijkstra playback controls">
+                    <div class="graph-demo-playback-buttons">
+                      <button id="trace-play-pause" type="button" class="graph-demo-trace-button graph-demo-trace-button-primary" disabled>Play</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <div id="scene-root" class="graph-demo-scene" aria-label="3D graph visualization"></div>
+              <p class="graph-demo-instruction">Experiment with the graph by clicking any two nodes.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="rot-royale" class="section rot-royale-project" aria-label="Rot Royale project">
+        <div class="site-shell">
+          <div class="project-section-heading">
+            <p class="eyebrow">Game project</p>
+            <h2 class="section-title">Rot Royale</h2>
+          </div>
+          <iframe class="external-project-frame" src="https://www.rotroyale.com" title="Rot Royale website" loading="lazy"
+            allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </section>
+
     <div class="site-shell">
       <section class="contact-panel reveal reveal-3" aria-label="Contact information">
         <div>
@@ -110,19 +162,10 @@
 
   <script>
     (function () {
-      var projectTabs = Array.prototype.slice.call(document.querySelectorAll("[data-project-tab]"));
-      var projectPages = {
-        "rot-royale": document.getElementById("rot-royale-site"),
-        "promptr": document.getElementById("project-page-promptr")
-      };
       var slideshow = document.querySelector("[data-promptr-slideshow]");
       var slideImages = slideshow ? Array.prototype.slice.call(slideshow.querySelectorAll(".promptr-slideshow-image")) : [];
       var slideIndex = 0;
       var slideshowTimer = null;
-
-      if (!projectTabs.length || !projectPages["rot-royale"] || !projectPages.promptr) {
-        return;
-      }
 
       function showPromptrSlide(index) {
         if (!slideImages.length) {
@@ -147,54 +190,12 @@
         }, 3200);
       }
 
-      function stopPromptrSlideshow() {
-        if (slideshowTimer) {
-          window.clearInterval(slideshowTimer);
-          slideshowTimer = null;
-        }
-      }
-
       function advancePromptrSlideshow() {
         showPromptrSlide(slideIndex + 1);
       }
 
-      function setActiveProject(projectName) {
-        projectTabs.forEach(function (tab) {
-          var isActive = tab.getAttribute("data-project-tab") === projectName;
-          tab.classList.toggle("active", isActive);
-          tab.setAttribute("aria-selected", isActive ? "true" : "false");
-        });
-
-        Object.keys(projectPages).forEach(function (key) {
-          if (projectPages[key]) {
-            projectPages[key].hidden = key !== projectName;
-          }
-        });
-
-        if (slideshow) {
-          if (projectName === "promptr") {
-            startPromptrSlideshow();
-          } else {
-            stopPromptrSlideshow();
-          }
-        }
-
-      }
-
-      projectTabs.forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          setActiveProject(tab.getAttribute("data-project-tab"));
-        });
-
-        tab.addEventListener("keydown", function (event) {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            setActiveProject(tab.getAttribute("data-project-tab"));
-          }
-        });
-      });
-
       if (slideshow) {
+        startPromptrSlideshow();
         slideshow.addEventListener("click", advancePromptrSlideshow);
         slideshow.addEventListener("keydown", function (event) {
           if (event.key === "Enter" || event.key === " ") {
@@ -203,9 +204,11 @@
           }
         });
       }
-      setActiveProject("rot-royale");
     })();
   </script>
+  <script src="../graph_viz/dijkstras/viewer.js"></script>
+  <script src="../graph_viz/dijkstras/translate.js"></script>
+  <script type="module" src="../resources/js/home-graph-demo.js?v=50nodes2"></script>
 </body>
 
 </html>
