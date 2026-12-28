@@ -1,79 +1,262 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>About | Juan Pleitez</title>
-  <meta name="description" content="Meet Juan Pleitez, a builder working across software engineering, business analytics, and creative technology." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="resources/css/stylesheet.css" />
-</head>
-<body class="home-page">
-  <header class="site-header">
-    <div class="site-shell top-nav">
-      <a class="brand" href="index.html" aria-label="Go to homepage">
-        <span class="brand-text">Juan Pleitez</span>
-      </a>
-      <ul class="nav-links">
-        <li><a class="active" href="index.html">About</a></li>
-        <li><a href="views/projects.html">Projects</a></li>
-        <li><a href="views/hobbies.html">Hobbies</a></li>
-        <li><a href="views/resume.html">Resume</a></li>
-      </ul>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Portfolio of Juan, focused on machine learning, AI, and creative code."
+    />
+    <title>Juan in a Million — Portfolio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="home">
+      <section class="hero" aria-labelledby="title">
+        <p class="portfolio-label">Portfolio / 2026</p>
+        <h1 id="title">0%</h1>
+        <p class="intro">
+          A statistically improbable introduction, yet here we are.
+        </p>
+        <p class="portfolio-copy">
+          M.S. in Computer Science student at CU Boulder focused on machine learning and AI. Built a neural network from scratch in C++ reaching 97.66% test accuracy on MNIST, and designed LLM API pipelines for a full-stack AI product. Experienced in Python, C++, Docker and cloud deployment.
+        </p>
+      </section>
+
+      <canvas class="wave" aria-hidden="true"></canvas>
+      <div class="bottom-note" aria-hidden="true">
+        <span>Visible spectrum</span>
+        <span>01 — 07</span>
+      </div>
+    </main>
+
+    <div class="portfolio-content">
+      <nav class="portfolio-nav" aria-label="Portfolio">
+        <a class="portfolio-brand" href="#home">JUAN / IN A MILLION</a>
+        <div class="portfolio-links">
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#about">About me</a>
+          <a href="#contact">Contact me</a>
+        </div>
+      </nav>
+
+      <section id="projects" class="content-section">
+        <p class="section-kicker">01 / Selected work</p>
+        <h2 class="section-title">Projects</h2>
+        <p class="section-lede">
+          Machine learning from first principles, applied AI products, and
+          real-time 3D systems.
+        </p>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-art project-art--one" aria-hidden="true">
+              <img
+                class="project-art-image"
+                src="assets/Neon%20Teal%20Neural%20Network%20%E0%B4%AE%E0%B4%A3%E0%B5%8D%E0%B4%A1%20mbilu.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="project-art-index">STUDY 01</span>
+            </div>
+            <p class="project-type">C++ / Machine learning · 2026—now</p>
+            <h3>Neural Network from Scratch</h3>
+            <p class="project-description">
+              Built a feedforward neural network in C++ without ML frameworks,
+              implementing backpropagation and stochastic gradient descent.
+              Trained on 50,000 MNIST images and reached 97.66% accuracy on
+              10,000 unseen images, with ongoing tuning toward 99%.
+            </p>
+          </article>
+
+          <article class="project-card">
+            <div class="project-art project-art--two" aria-hidden="true">
+              <img
+                class="project-art-image"
+                src="assets/Neon%20Frog%20Study%20Emblem.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <p class="project-type">Co-founder · Full-stack AI</p>
+            <h3>Promptr</h3>
+            <p class="project-description">
+              Built a Chrome extension and TypeScript platform for improving
+              AI prompts, with authentication, Stripe billing, Supabase usage
+              tracking, and structured LLM feedback.
+            </p>
+          </article>
+
+          <article class="project-card">
+            <div class="project-art project-art--three" aria-hidden="true">
+              <span class="project-art-index">STUDY 03</span>
+            </div>
+            <p class="project-type">Three.js / React / Go</p>
+            <h3>Multiplayer 3D Web Game</h3>
+            <p class="project-description">
+              Built a real-time 3D client with Three.js, React, and Rapier,
+              backed by a Nakama, Go, and PostgreSQL server with validated
+              game state, authentication, and persistent player data.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="experience" class="content-section">
+        <p class="section-kicker">02 / The path so far</p>
+        <h2 class="section-title">Experience</h2>
+        <div class="experience-list">
+          <article class="experience-item">
+            <p class="experience-date">SEP 2025 — MAR 2026</p>
+            <div>
+              <h3>Co-Founder, Student Startup</h3>
+              <p class="experience-org">Promptr · Boulder, CO</p>
+              <ul>
+                <li>
+                  Built a Chrome extension and TypeScript full-stack platform
+                  with authentication, Stripe subscriptions, and Supabase
+                  usage tracking.
+                </li>
+                <li>
+                  Designed LLM pipelines for structured prompt feedback and
+                  refined rewrites; containerized and deployed services to
+                  DigitalOcean with automated routing and SSL.
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article class="experience-item">
+            <p class="experience-date">SUMMERS 2024 — 2026</p>
+            <div>
+              <h3>Summer Business Analyst Intern</h3>
+              <p class="experience-org">
+                ESSESA · San Salvador, El Salvador
+              </p>
+              <ul>
+                <li>
+                  Built financial forecasting and cost-control systems,
+                  tracking actual expenditures against projected budgets.
+                </li>
+                <li>
+                  Monitored production, materials, and field work against
+                  budget, specifications, and schedule.
+                </li>
+                <li>
+                  Prototyped an Odoo workflow that turned a 10-person manual
+                  operation into a four-step digital process.
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="education-block">
+          <p class="section-kicker">Education</p>
+          <div class="experience-list">
+            <article class="experience-item">
+              <p class="experience-date">AUG 2026 — PRESENT</p>
+              <div>
+                <h3>M.S. in Computer Science</h3>
+                <p class="experience-org">
+                  University of Colorado Boulder · Boulder, CO
+                </p>
+                <p class="experience-description">
+                  Relevant coursework: Dynamic Programming and Greedy
+                  Algorithms; Approximation Algorithms and Linear
+                  Programming.
+                </p>
+              </div>
+            </article>
+            <article class="experience-item">
+              <p class="experience-date">AUG 2022 — MAY 2026</p>
+              <div>
+                <h3>
+                  B.A. Business Analytics + B.A. Information Systems Management
+                </h3>
+                <p class="experience-org">
+                  University of Colorado Boulder · Computer Science minor
+                </p>
+                <p class="experience-description">
+                  Relevant coursework: Machine Learning, Data Structures, and
+                  Linear Algebra with Computer Science Applications.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="content-section">
+        <div class="about-layout">
+          <div>
+            <p class="section-kicker">03 / A little context</p>
+            <h2 class="section-title">About me</h2>
+          </div>
+          <div class="about-content">
+            <figure class="about-portrait">
+              <img
+                class="about-headshot"
+                src="assets/headshot_ai_bw1.png"
+                alt="Black-and-white portrait of Juan D. Pleitez"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Juan D. Pleitez</figcaption>
+            </figure>
+            <div class="about-copy">
+              <p>
+                I’m Juan, an M.S. Computer Science student at CU Boulder focused
+                on machine learning and AI. I’m bilingual in English and Spanish.
+              </p>
+              <p>
+                My work spans neural networks, prompt engineering, and full-stack
+                AI products, backed by experience in software, data, and cloud
+                deployment.
+              </p>
+              <div class="skills-list">
+                <p><strong>AI &amp; ML</strong> Neural networks, backpropagation, SGD, LLM APIs, scikit-learn</p>
+                <p><strong>Programming</strong> Python, C++, TypeScript, JavaScript, SQL</p>
+                <p><strong>Data</strong> Pandas, R, Excel, PostgreSQL, MySQL</p>
+                <p><strong>Cloud &amp; tools</strong> Docker, GCP, DigitalOcean, Git, REST APIs, Linux</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="content-section contact-section">
+        <p class="section-kicker">04 / Your move</p>
+        <h2 class="section-title">Contact me</h2>
+        <p class="section-lede">
+          Have something in mind? I’d love to hear about it.
+        </p>
+        <div class="contact-links">
+          <a class="contact-email" href="mailto:juandipleitez04@gmail.com">
+            juandipleitez04@gmail.com ↗
+          </a>
+          <a
+            class="contact-email"
+            href="https://github.com/JdP01"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub ↗
+          </a>
+          <a
+            class="contact-email"
+            href="https://juandiegopleitez.com"
+            target="_blank"
+            rel="noreferrer"
+          >
+            juandiegopleitez.com ↗
+          </a>
+        </div>
+      </section>
     </div>
-  </header>
 
-  <main>
-    <div class="site-shell">
-      <section class="about-hero" aria-labelledby="about-title">
-        <div class="about-copy">
-          <p class="eyebrow">About Me</p>
-          <h1 id="about-title">Curious by nature.<br /><span>Builder by practice.</span></h1>
-          <p class="about-intro">I’m Juan, a builder working across software engineering, business analytics, and creative technology. I enjoy taking ideas from an early sketch to something people can use—whether that’s a practical AI product, an interactive algorithm visualization, or a game.</p>
-          <a class="about-project-link" href="views/projects.html">Explore my projects <span aria-hidden="true">↗</span></a>
-        </div>
-        <img class="about-headshot" src="resources/headshot_ai_1.png" alt="Portrait of Juan Pleitez" />
-      </section>
-
-      <section class="about-interests" aria-labelledby="interests-title">
-        <div>
-          <p class="eyebrow">What I’m drawn to</p>
-          <h2 id="interests-title" class="section-title">Ideas worth building.</h2>
-        </div>
-        <div class="about-interest-list">
-          <article class="about-interest">
-            <h3>Useful software</h3>
-            <p>Thoughtful tools that make complex tasks feel simpler.</p>
-          </article>
-          <article class="about-interest">
-            <h3>Interactive systems</h3>
-            <p>Making algorithms and technical ideas tangible and fun to explore.</p>
-          </article>
-          <article class="about-interest">
-            <h3>Creative technology</h3>
-            <p>Bringing code, product thinking, and play together in new ways.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="contact-panel" aria-label="Contact information">
-        <div>
-          <h2 class="section-title">Let’s connect</h2>
-          <p class="section-subtitle">I’m always open to discussing product ideas, internships, and ambitious builds.</p>
-        </div>
-        <ul class="contact-list">
-          <li>Email: <a href="mailto:juandpleitez@gmail.com">juandpleitez@gmail.com</a></li>
-          <li>GitHub: <a href="https://github.com/JdP01" target="_blank" rel="noopener noreferrer">@JdP01</a></li>
-          <li>LinkedIn: <a href="https://www.linkedin.com/in/juan-pleitez-93bb0727a" target="_blank" rel="noopener noreferrer">Juan Pleitez</a></li>
-        </ul>
-      </section>
-    </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="site-shell">Juan Pleitez Portfolio </div>
-  </footer>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
